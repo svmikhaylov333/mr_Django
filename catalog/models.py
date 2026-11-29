@@ -3,6 +3,9 @@ from decimal import Decimal
 from django.core.validators import MinValueValidator
 from django.db import models
 
+from users.models import User
+
+
 # Create your models here.
 
 
@@ -60,6 +63,14 @@ class Product(models.Model):
         verbose_name="Опубликован"
     )
 
+    owner = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        verbose_name="Владелец",
+        related_name="owned_products",
+        null=True,
+        blank=True
+    )
     class Meta:
         verbose_name = "Продукт"
         verbose_name_plural = "Продукты"

@@ -9,7 +9,7 @@ FORBIDDEN_WORDS = ["казино", "криптовалюта",
 class ProductForm(ModelForm):
     class Meta:
         model = Product
-        fields = ['name', 'description', 'price', 'category', 'image', 'is_published']
+        fields = ['name', 'description', 'price', 'category', 'image']
 
         # fields = "__all__"
         # exclude = ('name',)
