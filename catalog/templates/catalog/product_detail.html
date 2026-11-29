@@ -19,14 +19,41 @@
                                 <img src="{{ product.image.url }}" alt="{{ product.name }}"
                                      class="img-fluid mb-3" style="max-height: 150px; object-fit: contain;">
                             {% endif %}
+
+                            <div class="mb-3">
+
+                                {% if object.is_published %}
+                                    <span class="badge bg-success">Опубликован</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Скрыт</span>
+                                {% endif %}
+
+
+                            </div>
                             <h1 class="card-title pricing-card-title">{{ object.price }} руб.</h1>
 
                             <ul class="list-unstyled mt-3 mb-4 text-start m-3">
                                 <li>{{ object.description|linebreaksbr}}</li>
                             </ul>
                             <button type="button" class="btn btn-lg btn-block btn-outline-primary">Купить</button>
-                            <a href="{% url 'catalog:product_update' object.pk %}" class="btn btn-lg btn-block btn-outline-secondary">Редактировать</a>
+
+                            {% if request.user == object.owner or perms.catalog.can_unpublish_product %}
+                                <a href="{% url 'catalog:product_update' object.pk %}" class="btn btn-lg btn-block btn-outline-secondary">
+                                    {% if request.user == object.owner %}
+                                        Редактировать
+                                    {% else %}
+                                        Изменить публикацию
+                                    {% endif %}
+                                </a>
+                            {% endif %}
+
+                            {% if request.user == object.owner or perms.catalog.delete_product %}
                             <a href="{% url 'catalog:product_delete' object.pk %}" class="btn btn-lg btn-block btn-danger">Удалить</a>
+                            {% endif %}
+
+
+
+
                         </div>
                     </div>
                 </div>

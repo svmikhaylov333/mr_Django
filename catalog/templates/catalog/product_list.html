@@ -13,6 +13,9 @@
                     <div class="card mb-4 box-shadow">
                         <div class="card-header">
                             <h4 class="my-0 font-weight-normal">
+                                {% if not product.is_published %}
+                                    <span class="badge bg-secondary mt-1">Скрыт</span><br>
+                                {% endif %}
                                   <a href="{% url 'catalog:product_detail' product.pk %}" class="text-decoration-none text-dark">
                                     {{ product.name }}{% if product.name|length < 19 %}<br>&nbsp;{% endif %}
                                 </a>
@@ -43,7 +46,9 @@
 
     </div>
         <div class="mb-4">
+            {% if user.is_authenticated %}
             <a href="{% url 'catalog:product_create' %}" class="btn btn-primary">Добавить продукт</a>
+            {% endif %}
         </div>
 </div>
 {% endblock %}

@@ -79,3 +79,16 @@ class ProductForm(ModelForm):
         return image
 
 
+class ProductModeratorForm(ModelForm):
+    class Meta:
+        model = Product
+        fields = ['name', 'description', 'price', 'category', 'image', 'is_published']
+
+    def __init__(self, *args, **kwargs):
+
+        super(ProductModeratorForm, self).__init__(*args, **kwargs)
+
+        for field_name, field in self.fields.items():
+            if field_name != 'is_published':
+                field.disabled = True
+
