@@ -1,0 +1,39 @@
+{% extends 'catalog/home.html' %}
+{% block content %}
+<div class="container my-5">
+    <h1 class="mb-4">Продукты в категории: {{ category.name }}</h1>
+    
+    <div class="row text-center">
+        {% for product in products %}
+            <div class="col-3">
+                <div class="card mb-4 box-shadow">
+                    <div class="card-header">
+                        <h4 class="my-0 font-weight-normal">
+                            <a href="{% url 'catalog:product_detail' product.pk %}" class="text-decoration-none text-dark">
+                                {{ product.name }}
+                            </a>
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid mb-3" style="max-height: 150px; object-fit: contain;">
+                        {% endif %}
+                        <h1 class="card-title pricing-card-title">{{ product.price }} руб.</h1>
+                        <ul class="list-unstyled mt-3 mb-4 text-start m-3">
+                            <li>{{ product.description|truncatechars:100|linebreaksbr }}</li>
+                        </ul>
+                        <button type="button" class="btn btn-lg btn-block btn-outline-primary">Купить</button>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <p>В этой категории пока нет продуктов.</p>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="mt-4">
+        <a href="{% url 'catalog:products_list' %}" class="btn btn-secondary">Назад</a>
+    </div>
+</div>
+{% endblock %}

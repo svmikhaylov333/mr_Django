@@ -13,6 +13,20 @@ def get_products_from_cache():
     products = cache.get(key)
     if products is not None:
         return products
-    products = Product.objects.all()
-    cache.set(key, products)
+    products = list(Product.objects.all())
+    cache.set(key, products, 60 * 15)
+    return products
+
+def get_products_by_category(category_id):
+    """Возвращает продукты конкретной категории"""
+    if not CACHE_ENABLED:
+        return Product.objects.filter(category_id=category_id).select_related('category')
+
+    key = f"category_{category_id}"
+    products = cache.get(key)
+
+    if products is not None:
+        return products
+    products = list(Product.objects.filter(category_id=category_id).select_related('category'))
+    cache.set(key, products, 60 * 15)
     return products
